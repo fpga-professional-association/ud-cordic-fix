@@ -1,0 +1,11 @@
+build/
+tb/expected.hex
+quartus/board/*
+!quartus/board/*.v
+!quartus/board/*.sdc
+!quartus/board/*.qsf
+!quartus/board/*.qpf
+!quartus/board/*.sh
+!quartus/board/*.tcl
+report/print.html
+__pycache__/

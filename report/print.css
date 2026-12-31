@@ -1,0 +1,30 @@
+:root{--color-bg:#fff;--color-fg:#1a1a1a;--color-fg-muted:#555;--color-border:#ddd;--color-accent:#1f4e8c;--color-code-bg:#ececea}
+@page{size:8in 10.75in;margin:.8in .75in .8in;@bottom-left{content:"FPGA PROFESSIONAL ASSOCIATION   PAPER REVIEWS";font:7.5pt "Segoe UI",sans-serif;color:#6d6e71}@bottom-right{content:counter(page);font:bold 7.5pt "Segoe UI",sans-serif}}
+@page:first{margin:0;@bottom-left{content:""}@bottom-right{content:""}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:9.5pt/1.42 "Segoe UI",Arial,sans-serif;color:var(--color-fg)}
+a{color:inherit;text-decoration:none}
+p,ul,ol,table{margin:0 0 9pt}
+.cover{height:10.75in;position:relative;page-break-after:always;background:#fff}
+.cover .band{background:var(--color-accent);color:#fff;height:3.3in;padding:.55in .75in}
+.cover .org{letter-spacing:.18em;font-size:9.5pt}.cover .big{font-size:33pt;font-weight:800;line-height:1.12;margin:.12in 0}.cover .sub{font-size:12.5pt}
+.cover .credit{position:absolute;top:3.0in;left:0;width:7.1in;background:#fff;border:1px solid #ccc;border-left:0;border-radius:0 12pt 12pt 0;padding:.14in .75in;font-size:11pt;line-height:1.6}
+.cover .credit b{color:var(--color-accent);font-size:9.5pt;margin-right:5pt}
+.cover .art{position:absolute;top:4.75in;left:.75in;right:.55in}.cover .art svg{width:100%}
+.cover .foot{position:absolute;bottom:0;left:0;right:0;background:var(--color-accent);color:#fff;padding:.32in .75in;font-weight:600}
+.chapter__tab{display:inline-block;margin:1.1in 0 0;background:var(--color-accent);color:#fff;font-size:15pt;padding:3pt 16pt}
+.chapter__title{margin:0;border-top:.75pt solid #555;padding:.36in 0;font-size:23pt;font-weight:600;line-height:1.15}
+.chapter__open{display:grid;grid-template-columns:1fr 1fr;border:.75pt solid #555;page-break-after:always}
+.chapter__open>section{padding:.24in .22in}
+.chapter__open h2{margin:0 0 9pt;font-size:14pt;font-weight:600}
+.takeaways{background:var(--color-code-bg)}.takeaways h2{color:var(--color-accent);text-transform:uppercase;font-size:12.5pt;font-weight:700}
+.takeaways ul{padding-left:12pt}.takeaways li{margin-bottom:12pt}
+.chapter__body{columns:2;column-gap:.36in;column-rule:.5pt solid #999;border-top:1.5pt solid #1a1a1a;margin-bottom:.22in}
+.chapter__body h2{column-span:all;font-size:15pt;font-weight:600;margin:8pt 0 8pt;break-after:avoid}
+.chapter__body h3{color:var(--color-accent);font-size:11pt;font-style:italic;font-weight:700;margin:0 0 3pt;break-after:avoid}
+p{orphans:3;widows:3}
+figure{column-span:all;margin:6pt auto 14pt;width:5.6in;break-inside:avoid;border-top:.5pt solid #999;border-bottom:.5pt solid #999;padding:9pt 0 4pt}
+figure svg{width:100%;margin-top:6pt}figure .small{margin:0}figure .small strong{color:var(--color-accent);text-transform:uppercase;margin-right:5pt}figcaption{font-size:7pt;color:#555}
+table{border-collapse:collapse;width:100%;font-size:8.5pt;break-inside:avoid}th,td{text-align:left;padding:3pt 4pt;border-bottom:.5pt solid #bbb;font-weight:400}thead th,caption{font-weight:600;text-align:left}
+sup{font-size:6.5pt;line-height:0}.small{font-size:8.5pt}.notes{font-size:7.5pt;padding-left:13pt}.colophon{font-size:7.5pt;color:#555;border-top:.5pt solid #999;padding-top:6pt}

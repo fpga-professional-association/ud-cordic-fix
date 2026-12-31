@@ -1,0 +1,397 @@
+{
+ "uncorrected": {
+  "seeds": [
+   {
+    "seed": 1,
+    "alm": 723.5,
+    "alut": 1449.0,
+    "reg_fit": 603.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 237.02,
+    "fmax": 237.02
+   },
+   {
+    "seed": 2,
+    "alm": 724.9,
+    "alut": 1449.0,
+    "reg_fit": 593.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 215.29,
+    "fmax": 215.29
+   },
+   {
+    "seed": 3,
+    "alm": 724.8,
+    "alut": 1449.0,
+    "reg_fit": 604.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 211.28,
+    "fmax": 211.28
+   },
+   {
+    "seed": 4,
+    "alm": 725.8,
+    "alut": 1449.0,
+    "reg_fit": 602.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 217.58,
+    "fmax": 217.58
+   },
+   {
+    "seed": 5,
+    "alm": 725.4,
+    "alut": 1449.0,
+    "reg_fit": 625.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 212.13,
+    "fmax": 212.13
+   }
+  ],
+  "alm": {
+   "median": 724.9,
+   "min": 723.5,
+   "max": 725.8
+  },
+  "alut": {
+   "median": 1449.0,
+   "min": 1449.0,
+   "max": 1449.0
+  },
+  "reg_fit": {
+   "median": 603.0,
+   "min": 593.0,
+   "max": 625.0
+  },
+  "reg_syn": {
+   "median": 446.0,
+   "min": 446.0,
+   "max": 446.0
+  },
+  "fmax": {
+   "median": 215.29,
+   "min": 211.28,
+   "max": 237.02
+  },
+  "fmax_logic": {
+   "median": 215.29,
+   "min": 211.28,
+   "max": 237.02
+  }
+ },
+ "corrected": {
+  "seeds": [
+   {
+    "seed": 1,
+    "alm": 734.0,
+    "alut": 1461.0,
+    "reg_fit": 634.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 229.67,
+    "fmax": 229.67
+   },
+   {
+    "seed": 2,
+    "alm": 734.5,
+    "alut": 1461.0,
+    "reg_fit": 640.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 236.8,
+    "fmax": 236.8
+   },
+   {
+    "seed": 3,
+    "alm": 736.0,
+    "alut": 1461.0,
+    "reg_fit": 603.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 230.73,
+    "fmax": 230.73
+   },
+   {
+    "seed": 4,
+    "alm": 733.7,
+    "alut": 1461.0,
+    "reg_fit": 611.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 226.65,
+    "fmax": 226.65
+   },
+   {
+    "seed": 5,
+    "alm": 731.8,
+    "alut": 1461.0,
+    "reg_fit": 637.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 233.97,
+    "fmax": 233.97
+   }
+  ],
+  "alm": {
+   "median": 734.0,
+   "min": 731.8,
+   "max": 736.0
+  },
+  "alut": {
+   "median": 1461.0,
+   "min": 1461.0,
+   "max": 1461.0
+  },
+  "reg_fit": {
+   "median": 634.0,
+   "min": 603.0,
+   "max": 640.0
+  },
+  "reg_syn": {
+   "median": 448.0,
+   "min": 448.0,
+   "max": 448.0
+  },
+  "fmax": {
+   "median": 230.73,
+   "min": 226.65,
+   "max": 236.8
+  },
+  "fmax_logic": {
+   "median": 230.73,
+   "min": 226.65,
+   "max": 236.8
+  }
+ },
+ "conventional": {
+  "seeds": [
+   {
+    "seed": 1,
+    "alm": 416.2,
+    "alut": 783.0,
+    "reg_fit": 679.0,
+    "reg_syn": 679.0,
+    "fmax_logic": 400.8,
+    "fmax": 352.98
+   },
+   {
+    "seed": 2,
+    "alm": 411.9,
+    "alut": 783.0,
+    "reg_fit": 679.0,
+    "reg_syn": 679.0,
+    "fmax_logic": 400.48,
+    "fmax": 352.98
+   },
+   {
+    "seed": 3,
+    "alm": 415.0,
+    "alut": 783.0,
+    "reg_fit": 679.0,
+    "reg_syn": 679.0,
+    "fmax_logic": 402.09,
+    "fmax": 352.98
+   },
+   {
+    "seed": 4,
+    "alm": 415.6,
+    "alut": 783.0,
+    "reg_fit": 679.0,
+    "reg_syn": 679.0,
+    "fmax_logic": 397.77,
+    "fmax": 352.98
+   },
+   {
+    "seed": 5,
+    "alm": 414.1,
+    "alut": 783.0,
+    "reg_fit": 679.0,
+    "reg_syn": 679.0,
+    "fmax_logic": 400.0,
+    "fmax": 352.98
+   }
+  ],
+  "alm": {
+   "median": 415.0,
+   "min": 411.9,
+   "max": 416.2
+  },
+  "alut": {
+   "median": 783.0,
+   "min": 783.0,
+   "max": 783.0
+  },
+  "reg_fit": {
+   "median": 679.0,
+   "min": 679.0,
+   "max": 679.0
+  },
+  "reg_syn": {
+   "median": 679.0,
+   "min": 679.0,
+   "max": 679.0
+  },
+  "fmax": {
+   "median": 352.98,
+   "min": 352.98,
+   "max": 352.98
+  },
+  "fmax_logic": {
+   "median": 400.48,
+   "min": 397.77,
+   "max": 402.09
+  }
+ },
+ "corrected_merged": {
+  "seeds": [
+   {
+    "seed": 1,
+    "alm": 438.0,
+    "alut": 860.0,
+    "reg_fit": 616.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 306.28,
+    "fmax": 306.28
+   },
+   {
+    "seed": 2,
+    "alm": 439.3,
+    "alut": 860.0,
+    "reg_fit": 617.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 311.92,
+    "fmax": 311.92
+   },
+   {
+    "seed": 3,
+    "alm": 438.7,
+    "alut": 860.0,
+    "reg_fit": 600.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 318.67,
+    "fmax": 318.67
+   },
+   {
+    "seed": 4,
+    "alm": 437.5,
+    "alut": 860.0,
+    "reg_fit": 622.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 333.44,
+    "fmax": 333.44
+   },
+   {
+    "seed": 5,
+    "alm": 439.6,
+    "alut": 860.0,
+    "reg_fit": 616.0,
+    "reg_syn": 448.0,
+    "fmax_logic": 326.9,
+    "fmax": 326.9
+   }
+  ],
+  "alm": {
+   "median": 438.7,
+   "min": 437.5,
+   "max": 439.6
+  },
+  "alut": {
+   "median": 860.0,
+   "min": 860.0,
+   "max": 860.0
+  },
+  "reg_fit": {
+   "median": 616.0,
+   "min": 600.0,
+   "max": 622.0
+  },
+  "reg_syn": {
+   "median": 448.0,
+   "min": 448.0,
+   "max": 448.0
+  },
+  "fmax": {
+   "median": 318.67,
+   "min": 306.28,
+   "max": 333.44
+  },
+  "fmax_logic": {
+   "median": 318.67,
+   "min": 306.28,
+   "max": 333.44
+  }
+ },
+ "uncorrected_merged": {
+  "seeds": [
+   {
+    "seed": 1,
+    "alm": 430.9,
+    "alut": 847.0,
+    "reg_fit": 600.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 336.59,
+    "fmax": 336.59
+   },
+   {
+    "seed": 2,
+    "alm": 432.7,
+    "alut": 847.0,
+    "reg_fit": 604.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 319.49,
+    "fmax": 319.49
+   },
+   {
+    "seed": 3,
+    "alm": 432.1,
+    "alut": 847.0,
+    "reg_fit": 591.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 313.09,
+    "fmax": 313.09
+   },
+   {
+    "seed": 4,
+    "alm": 430.0,
+    "alut": 847.0,
+    "reg_fit": 600.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 301.3,
+    "fmax": 301.3
+   },
+   {
+    "seed": 5,
+    "alm": 431.3,
+    "alut": 847.0,
+    "reg_fit": 571.0,
+    "reg_syn": 446.0,
+    "fmax_logic": 324.15,
+    "fmax": 324.15
+   }
+  ],
+  "alm": {
+   "median": 431.3,
+   "min": 430.0,
+   "max": 432.7
+  },
+  "alut": {
+   "median": 847.0,
+   "min": 847.0,
+   "max": 847.0
+  },
+  "reg_fit": {
+   "median": 600.0,
+   "min": 571.0,
+   "max": 604.0
+  },
+  "reg_syn": {
+   "median": 446.0,
+   "min": 446.0,
+   "max": 446.0
+  },
+  "fmax": {
+   "median": 319.49,
+   "min": 301.3,
+   "max": 336.59
+  },
+  "fmax_logic": {
+   "median": 319.49,
+   "min": 301.3,
+   "max": 336.59
+  }
+ }
+}

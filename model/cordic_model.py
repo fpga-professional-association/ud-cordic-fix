@@ -1,0 +1,150 @@
+"""Bit-accurate model of the three rotators, plus the paper's ideal-arithmetic error.
+
+Writes tb/expected.hex, rtl/golden.vh and results/accuracy.json.
+Run from anywhere:  python model/cordic_model.py
+"""
+import json, math, pathlib, re
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+COEF = [(64, 35, 6), (63, 16, 6), (127, 16, 7), (16, 1, 4), (32, 1, 5), (64, 1, 6), (128, 1, 7)]
+C = 1024
+EPS = [math.atan2(s, c) - 2.0 ** -(i + 1) for i, (c, s, _) in enumerate(COEF)]
+G_UD = math.prod(math.hypot(c, s) / 2 ** sh for c, s, sh in COEF)
+G_CONV = math.prod(math.hypot(1, 2.0 ** -i) for i in range(12))
+HALF_PI = 12868
+FRAC = [round(sum((1 if n >> (3 - i) & 1 else -1) * EPS[i] for i in range(4)) * 2 ** 16)
+        for n in range(16)]
+
+
+def rs(v, s):
+    return (v + (1 << (s - 1))) >> s if s else v
+
+
+def quadrant(x, y, t):
+    q = np.select([t >= 19302, t >= 6434, t > -6434, t > -19302], [2, 1, 0, -1], -2)
+    th = t - q * HALF_PI
+    m = q % 4
+    xo = np.select([m == 0, m == 1, m == 2], [x, -y, -x], y)
+    yo = np.select([m == 0, m == 1, m == 2], [y, x, -y], -x)
+    return xo << 4, yo << 4, th
+
+
+def ud(x, y, t, correct):
+    x, y, th = quadrant(x, y, t)
+    u = th + 8192
+    n, l = u >> 7, u & 127
+    chat = np.array(FRAC)[n >> 3] if correct else 0
+    k = (8 * (l - 64) - chat + 32) >> 6
+    peak = 0
+    for i, (c, s, sh) in enumerate(COEF):
+        d = (n >> (6 - i)) & 1 == 1
+        a, b = np.where(d, x, y), np.where(d, y, x)
+        p, q = rs(c * a - s * b, sh), rs(s * a + c * b, sh)
+        x, y = np.where(d, p, q), np.where(d, q, p)
+        peak = max(peak, np.abs(x).max(), np.abs(y).max())
+    x, y = rs(C * x - k * y, 10), rs(k * x + C * y, 10)
+    assert peak < 2 ** 19 - 16, "20-bit datapath overflow"
+    return rs(x, 4), rs(y, 4), int(np.abs(k).max())
+
+
+def conv(x, y, t):
+    x, y, th = quadrant(x, y, t)
+    z = th << 4
+    for i in range(12):
+        s = np.where(z >= 0, 1, -1)
+        x, y = x - s * rs(y, i), y + s * rs(x, i)
+        z = z - s * round(math.atan(2.0 ** -i) * 2 ** 17)
+        assert max(np.abs(x).max(), np.abs(y).max()) < 2 ** 19 - 16
+    return rs(x, 4), rs(y, 4)
+
+
+def stimulus():
+    """Same sequence as rtl/selftest.v."""
+    n = 51472 * 8
+    out = np.empty(n, dtype=np.int64)
+    s, M = 0x26124568, 0xFFFFFFFF
+    for i in range(n):
+        out[i] = s
+        s ^= (s << 13) & M
+        s ^= s >> 17
+        s ^= (s << 5) & M
+    maj = 8192 + (out & 0xFFF)
+    maj = np.where(out >> 26 & 1, -maj, maj)
+    mn = out >> 12 & 0x3FFF
+    mn = np.where(mn >= 8192, mn - 16384, mn)
+    sw = out >> 27 & 1 == 1
+    return np.where(sw, mn, maj), np.where(sw, maj, mn), np.repeat(np.arange(-25736, 25736), 8)
+
+
+def signature(x, y):
+    s = 0xFFFFFFFF
+    for d in ((x & 0xFFFF) << 16 | (y & 0xFFFF)).tolist():
+        s = ((s << 1) & 0xFFFFFFFF) ^ (0x00400007 if s >> 31 else 0) ^ d
+    return s
+
+
+def err(x, y, t, xo, yo, g):
+    e = np.abs((xo + 1j * yo) / g / (x + 1j * y) - np.exp(1j * t / 8192.0))
+    return {"max_deg": math.degrees(e.max()), "rms_deg": math.degrees(math.sqrt((e ** 2).mean())),
+            "worst_theta_rad": float(t[e.argmax()] / 8192)}
+
+
+def ideal(K, n=2 ** 20):
+    """Equation (1) of the paper with unquantised arithmetic, theta in [-1, 1]."""
+    th = np.arange(n) * 2.0 / n - 1
+    u = (th + 1) / 2
+    idx = np.floor(u * 128).astype(int)
+    r = 2 * (u - idx / 128) - 1 / 128
+    d = np.stack([np.where(idx >> (6 - i) & 1, 1, -1) for i in range(7)])
+    c = sum((d[i] * EPS[i] for i in range(K)), np.zeros(n))
+    k = np.floor(C * (r - np.round(c * 65536) / 65536) + 0.5)
+    a = sum(d[i] * (EPS[i] + 2.0 ** -(i + 1)) for i in range(7))
+    return math.degrees(np.abs((1 + 1j * k / C) * np.exp(1j * a) - np.exp(1j * th)).max())
+
+
+def main():
+    # The table in the RTL must be the one derived here.
+    rtl = (ROOT / "rtl/ud_cordic.v").read_text()
+    tab = {}
+    for b, s, v in re.findall(r"4'b([01]{4}): chat = +(-?)9'sd(\d+);", rtl):
+        tab[int(b, 2)] = int(s + v)
+    s, v = re.search(r"default: chat = +(-?)9'sd(\d+);", rtl).groups()
+    tab[15] = int(s + v)
+    assert [tab[i] for i in range(16)] == FRAC, ([tab.get(i) for i in range(16)], FRAC)
+
+    x, y, t = stimulus()
+    xu, yu, k0 = ud(x, y, t, False)
+    xf, yf, k1 = ud(x, y, t, True)
+    xc, yc = conv(x, y, t)
+    mag = np.hypot(x, y) / 16384
+    res = {"vectors": len(t), "input_magnitude": [float(mag.min()), float(mag.max())],
+           "uncorrected": err(x, y, t, xu, yu, G_UD) | {"k_max": k0},
+           "corrected": err(x, y, t, xf, yf, G_UD) | {"k_max": k1},
+           "conventional": err(x, y, t, xc, yc, G_CONV),
+           "ideal_max_deg_by_K": [ideal(K) for K in range(6)],
+           "epsilon_1e-4_rad": [e * 1e4 for e in EPS], "table_2^-16_rad": FRAC,
+           "gain_ud": G_UD, "gain_conv": G_CONV}
+    sg = [signature(xu, yu), signature(xf, yf), signature(xc, yc)]
+    res["signatures"] = [f"{s:08X}" for s in sg]
+    (ROOT / "rtl/golden.vh").write_text(
+        "// Generated by model/cordic_model.py\n" + "".join(
+            f"localparam [31:0] GOLD_{n} = 32'h{s:08X};\n" for n, s in zip(("UD", "FIX", "CONV"), sg)))
+    cols = np.stack([v & 0xFFFF for v in (xu, yu, xf, yf, xc, yc)], 1)
+    with open(ROOT / "tb/expected.hex", "w") as f:
+        f.writelines("%04x%04x%04x%04x%04x%04x\n" % tuple(r) for r in cols.tolist())
+    # error against angle, for the report figure: worst case in 50 bins of the reduced angle
+    _, _, th = quadrant(x, y, t)
+    bins = np.clip(((th + 6434) * 50) // 12869, 0, 49)
+    prof = {}
+    for nme, xo, yo, g in (("uncorrected", xu, yu, G_UD), ("corrected", xf, yf, G_UD), ("conventional", xc, yc, G_CONV)):
+        e = np.abs((xo + 1j * yo) / g / (x + 1j * y) - np.exp(1j * t / 8192.0))
+        prof[nme] = [math.degrees(e[bins == b].max()) for b in range(50)]
+    res["max_error_deg_in_50_bins"] = prof
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results/accuracy.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: v for k, v in res.items() if k != "max_error_deg_in_50_bins"}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
