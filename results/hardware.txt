@@ -1,0 +1,12 @@
+Arrow AXC3000 (A3CY100BM16AE7S), 2026-12-31. cordic.sof, programmer checksum 0x060D58F2, 150 MHz.
+Loaded over JTAG into volatile configuration memory. Read three times with
+quartus/board/read_result.tcl; the three reads were identical.
+
+locked    1
+done      1
+pass      111
+sig_conv  00100101100011000110101011010101   258C6AD5  expected 258C6AD5
+sig_fix   01111111110100111101001110110101   7FD3D3B5  expected 7FD3D3B5
+sig_ud    01000100100101001000101001001110   44948A4E  expected 44948A4E
+
+The merged-stage variants are not in this bitstream.

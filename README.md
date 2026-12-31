@@ -7,7 +7,7 @@ Some CORDIC rotators take every rotation direction straight from the angle bits.
 of each stage, and the errors add up. The paper removes most of that error with a 16-word table and one subtraction before the
 last rotation. This project rebuilds it and checks the accuracy claim.
 
-**Status: simulated and compiled. Not run on hardware.** The paper used an AMD/Xilinx Kintex-7 and Vivado, so this is a port.
+**Status: simulated, compiled, and run on an Arrow AXC3000 at 150 MHz. All three signatures match the model.** The paper used an AMD/Xilinx Kintex-7 and Vivado, so this is a port.
 It can't confirm or refute the paper's area and speed figures.
 
 ## Accuracy
@@ -88,7 +88,8 @@ bash report/make_pdf.sh             # needs Chrome
 which shows the checks can catch a wrong bit.
 
 On the board, LED1 blinks slowly if all three signatures match and quickly if one doesn't. After programming,
-`quartus_stp -t quartus/board/read_result.tcl` restarts the test and prints the signatures. Neither has been tried on a board.
+`quartus_stp -t quartus/board/read_result.tcl` restarts the test and prints the signatures. The JTAG read-out from
+2026-12-31 is in `results/hardware.txt`. The merged-stage variants aren't in the bitstream, so they are checked in simulation only.
 
 A signature match means the hardware outputs almost certainly equal the model's, so the error figures above apply. The board
 doesn't measure the error itself.

@@ -167,8 +167,10 @@ KEY = f"""
         </table>
         <p>The test vectors differ from the paper&rsquo;s. Theirs have magnitudes from 0.5 to 1. These run from 0.50 to 0.90, because that range is cheap to generate on the chip.</p>
 {quartus_section}
+        <h3>Hardware test</h3>
+        <p>The first three rotators ran on an Arrow AXC3000 board at 150 MHz. The chip generated all {A["vectors"]:,} rotations and reduced each output stream to a 32-bit signature. All three signatures matched the model, so the hardware outputs are almost certainly the simulated ones.{n(3)} The board does not measure the error itself.</p>
         <h3>What was not tested</h3>
-        <p>The design has not run on hardware. A self-test for the Arrow AXC3000 board is built and compares output signatures with the model, but the board has not been programmed. This review also skips power, the paper&rsquo;s canonical-signed-digit variants, and its second correction.</p>
+        <p>The rewritten stages were checked in simulation only. This review also skips power, the paper&rsquo;s canonical-signed-digit variants, and its second correction.</p>
       </section>
 """
 
@@ -202,7 +204,7 @@ REST = f"""
 """
 
 DESC = (f"A rebuild of arXiv 2612.45688: a 16-word table cuts the worst-case error of a direct-bit CORDIC rotator "
-        f"from {f3(u['max_deg'])} to {f3(c['max_deg'])} degrees in simulation, with area and speed on Agilex 3.")
+        f"from {f3(u['max_deg'])} to {f3(c['max_deg'])} degrees, with area, speed and a hardware test on Agilex 3.")
 nav = [("/", "Home"), ("/about.html", "About"), ("/resources.html", "Resources"), ("/tools.html", "Tools"),
        ("/research/", "Paper reviews"), ("/blog.html", "Blog"), ("/contribute.html", "Contribute")]
 NAV = "\n".join(f'        <li><a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == "/research/" else ""}>{t}</a></li>' for h, t in nav)
